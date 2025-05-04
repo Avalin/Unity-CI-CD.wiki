@@ -1,6 +1,6 @@
 # 🏷️ Versioning & Tagging Guide
 
-This page explains how our CI/CD pipelines handle **versioning** and **Git tagging** for preview, release candidate, and release builds.
+This page explains how the CI/CD pipelines handle **versioning** and **Git tagging** for preview, release candidate, and release builds.
 
 ---
 
