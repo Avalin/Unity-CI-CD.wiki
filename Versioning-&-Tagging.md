@@ -4,7 +4,7 @@ This page explains how our CI/CD pipelines handle **versioning** and **Git taggi
 
 ---
 
-### 🔖 Build Version Resolver
+### Build Version Resolver
 
 The `Version Resolver` workflow automatically determines the correct version string based on:
 
@@ -37,7 +37,7 @@ The `Version Resolver` workflow automatically determines the correct version str
 
 ---
 
-### 🏷️ Version Tagger
+### Version Tagger
 
 The `Version Tagger` workflow ensures **Git tags** are correctly created or verified:
 
