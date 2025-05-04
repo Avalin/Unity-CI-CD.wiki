@@ -5,7 +5,7 @@ and **release existence checks** for preview, release candidate, and release bui
 
 ---
 
-### 🚀 Build Version Resolver
+## 🔖 Version Resolver
 
 The `Version Resolver` workflow automatically determines the correct version string based on:
 
@@ -20,7 +20,7 @@ It guarantees:
 
 ---
 
-### 🔖 Versioning Rules
+## 📖 Versioning Rules
 
 | Build Type            | Source Logic                                               | Resolved Example                |
 |-----------------------|-----------------------------------------------------------|---------------------------------|
@@ -46,7 +46,7 @@ and **fails early** to prevent overwrite.
 
 ---
 
-### 🛡️ Error Safeguards
+## 🛡️ Error Safeguards
 
 | Scenario                                | Behavior                                                       |
 |-----------------------------------------|----------------------------------------------------------------|
@@ -57,7 +57,7 @@ and **fails early** to prevent overwrite.
 
 ---
 
-### 🏗️ Tagging Flow
+## 🏗️ Tagging Flow
 
 | Build Type            | Tag Created?                               |
 |-----------------------|-------------------------------------------|
@@ -70,7 +70,7 @@ to check and create tags when needed.
 
 ---
 
-### 📋 Workflow Summary
+## 📋 Workflow Summary
 
 At the end of the pipeline, you get:
 
@@ -83,7 +83,7 @@ You can view this summary directly in the **GitHub Actions run summary**.
 
 ---
 
-### 💡 Practical Notes
+## 💡 Practical Notes
 
 - **Manual dispatch**:
   - You can trigger `workflow_dispatch` with:
