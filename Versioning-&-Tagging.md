@@ -1,70 +1,63 @@
 # 🏷️ Versioning & Tagging Guide
 
-This page explains how the CI/CD pipelines handle **versioning** and **Git tagging** for preview, release candidate, and release builds.
+This page explains how the CI/CD pipelines handle **versioning**, **Git tagging**,  
+and **release existence checks** for preview, release candidate, and release builds.
 
 ---
 
-### Build Version Resolver
+### 🚀 Build Version Resolver
 
 The `Version Resolver` workflow automatically determines the correct version string based on:
 
-- ✅ **Build type** (`preview`, `release_candidate`, or `release`)
-- ✅ **Git context** (tag push, branch, pull request, or manual input)
-- ✅ **Optional manual version input**
+✅ **Build type** → `preview`, `release_candidate`, or `release`  
+✅ **Git context** → tag push, branch, pull request, or manual dispatch  
+✅ **Manual version input** → when provided and valid
+
+It guarantees:
+- No accidental overwrites
+- Consistent version formats
+- Smart handling of tag pushes vs. manual triggers
 
 ---
 
-### Versioning Rules
+### 🔖 Versioning Rules
 
-| Build Type            | Resolved Version Example                      |
-|-----------------------|----------------------------------------------|
-| **release**           | `v1.2.3` (from Git tag or manual input)       |
-| **release_candidate** | `v1.2.3-rc.1` (auto-generated or based on input) |
-| **preview**           | `manual-main`, `main`, or `PR-0001` (branch or PR-based) |
+| Build Type            | Source Logic                                               | Resolved Example                |
+|-----------------------|-----------------------------------------------------------|---------------------------------|
+| **release**           | Tag push (`refs/tags/vX.Y.Z`) or manual input (`vX.Y.Z`)   | `v1.2.3`                        |
+| **release_candidate** | Tag push (`refs/tags/vX.Y.Z-rc.N`), manual input, or auto-generate next `-rc.N` | `v1.2.3-rc.1`                   |
+| **preview**           | Branch name, PR number, manual override, or commit SHA     | `main`, `manual-main`, `PR-0001`, `commit-abc123` |
 
-- ✅ **Manual override** → If `version` input is provided, it’s used directly (except in `release`, where Git tag takes priority).
-- ✅ **RC auto-generation** → Automatically increments `-rc.N` suffix based on the latest matching base tag.
-- ✅ **Pull request builds** → Use `PR-XXXX` format.
-- ✅ **Branch-based builds** → Use branch name (`main`, `feature-branch`), replacing `/` with `-`.
-- ✅ **Fallback** → Short commit SHA (`commit-abc123`).
+✅ **Manual override**
+- If `version` input is provided and matches the expected format, it’s used directly.
+- For RC builds, you can pass the full RC string (e.g., `v1.2.3-rc.4`) or a base (`v1.2.3`) to generate the next RC.
 
----
+✅ **RC auto-generation**
+- Uses `.github/scripts/versioning/version-generator-for-rc.sh`  
+to increment the next available `-rc.N` suffix.
 
-### Error Checks
+✅ **Tag push handling**
+- On `release` or `release_candidate` tag pushes,  
+the workflow **trusts the tag** and skips checking if a release exists (since Git won’t allow duplicate tags without a force push).
 
-- For `release` builds, you **must** push a valid Git tag (e.g., `v1.2.3`) or provide a valid manual version.
-- If a resolved version **already exists** as a tag (outside a tag-push), the workflow fails early to prevent accidental overwrites.
-
----
-
-### Version Tagger
-
-The `Version Tagger` workflow ensures **Git tags** are correctly created or verified:
-
-- ✅ **For release and release_candidate builds only** (skipped for preview)
-- ✅ Checks if the requested tag **already exists**
-- ✅ If missing, **creates the tag** using the GitHub API
+✅ **Release existence check**
+- For non-tag-triggered builds, the workflow checks if the version already exists in GitHub releases  
+and **fails early** to prevent overwrite.
 
 ---
 
-### Tagging Flow
+### 🛡️ Error Safeguards
 
-1. **Inputs**
-   - `version`: required (e.g., `v1.2.3` or `v1.2.3-rc.1`)
-   - `buildType`: required
-
-2. **Tag Check**
-   - Uses `.github/scripts/tagging/check-tag-exists.sh` to verify if the tag exists.
-
-3. **Tag Creation (if needed)**
-   - Uses `.github/scripts/tagging/create-tag.sh` to create the new tag.
-
-4. **Summary Reporting**
-   - Outputs whether the tag already existed or was newly created.
+| Scenario                                | Behavior                                                       |
+|-----------------------------------------|----------------------------------------------------------------|
+| Pushed tag (`vX.Y.Z` or `vX.Y.Z-rc.N`)  | Accepts the tag, skips duplicate check (Git ensures uniqueness) |
+| Manual `release` input without tag      | Requires valid `vX.Y.Z` format                                 |
+| Manual `release_candidate` input        | Accepts either full `vX.Y.Z-rc.N` or base `vX.Y.Z` (auto-increment) |
+| Duplicate version detected (non-tag)    | Fails early to block overwrite                                 |
 
 ---
 
-### Summary Table
+### 🏗️ Tagging Flow
 
 | Build Type            | Tag Created?                               |
 |-----------------------|-------------------------------------------|
@@ -72,27 +65,37 @@ The `Version Tagger` workflow ensures **Git tags** are correctly created or veri
 | **release_candidate** | Tag like `v1.2.3-rc.1` created if missing |
 | **release**           | Tag like `v1.2.3` created if missing      |
 
----
-
-### 📋 Summary Outputs
-
-At the end of each workflow, you get:
-
-- ✅ Build type and trigger
-- ✅ Resolved version
-- ✅ Whether the tag already existed or was newly created
-- ⚠️ Any warnings (e.g., version collisions)
-
-
-You can view these summaries directly in the **GitHub Actions run summary**.
+- Uses `.github/scripts/tagging/check-tag-exists.sh` and `.github/scripts/tagging/create-tag.sh`  
+to check and create tags when needed.
 
 ---
 
-### 💡 Notes
+### 📋 Workflow Summary
 
-- **Manual builds** → Trigger builds manually using `workflow_dispatch` and provide a `version` input.
-- **Automated builds** → For release workflows, pushing a properly named Git tag (e.g., `v1.2.3`) triggers the correct flow.
-- **RC versioning script** → Located at `.github/scripts/build/version-generator-for-rc.sh`, this handles incrementing `-rc.N` suffixes.
+At the end of the pipeline, you get:
+
+✅ **Build type & trigger**  
+✅ **Resolved version string**  
+✅ **Whether the GitHub tag/release already existed**  
+✅ **Warnings or failures on collisions**  
+
+You can view this summary directly in the **GitHub Actions run summary**.
 
 ---
 
+### 💡 Practical Notes
+
+- **Manual dispatch**:
+  - You can trigger `workflow_dispatch` with:
+    - `buildType: release` + `version: v1.2.3`
+    - `buildType: release_candidate` + `version: v1.2.3` (auto RC) or `v1.2.3-rc.4` (exact RC)
+  
+- **Tag pushes**:
+  - Git tags like `v1.2.3` or `v1.2.3-rc.1` skip release existence checks (since Git itself blocks duplicates).
+  - If force-pushing tags, be aware: the system assumes you know what you’re doing.
+
+- **RC versioning script**:
+  - Located at `.github/scripts/versioning/version-generator-for-rc.sh`,  
+  this script scans existing tags and generates the next available `-rc.N`.
+
+---
