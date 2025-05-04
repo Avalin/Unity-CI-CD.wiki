@@ -81,7 +81,8 @@ At the end of each workflow, you get:
 - ✅ Build type and trigger
 - ✅ Resolved version
 - ✅ Whether the tag already existed or was newly created
-- ✅ Any warnings (e.g., version collisions)
+- ⚠️ Any warnings (e.g., version collisions)
+
 
 You can view these summaries directly in the **GitHub Actions run summary**.
 
