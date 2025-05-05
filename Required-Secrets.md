@@ -42,4 +42,4 @@ Go to your repository → **Settings → Secrets and variables → Actions → S
 
 ---
 
-Unfortunately no support for pro-licenses as of now. Will come if I get the time... and the money!
+Unfortunately no support for pro-licenses as of now. Will come if I get the time... and the means to test it!
