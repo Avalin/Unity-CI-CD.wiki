@@ -57,7 +57,7 @@ and **fails early** to prevent overwrite.
 
 ---
 
-## 🏗️ Tagging Flow
+## 🗃️ Tagging Flow
 
 | Build Type            | Tag Created?                               |
 |-----------------------|-------------------------------------------|
@@ -70,7 +70,7 @@ to check and create tags when needed.
 
 ---
 
-## 📋 Workflow Summary
+## 📄 Workflow Summary
 
 At the end of the pipeline, you get:
 
