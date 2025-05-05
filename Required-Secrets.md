@@ -1,4 +1,4 @@
-# 🔐 Unity License Setup for CI/CD
+# 🔐 Unity License Setup for CI/CD 
 
 To run Unity builds and tests in this CI/CD pipeline, you **must activate a Unity license** for use inside GitHub Actions.
 
