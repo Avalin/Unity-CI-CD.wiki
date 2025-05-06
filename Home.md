@@ -21,7 +21,7 @@ The Unity CI/CD Templates provide:
 ✅ Automated builds and tests for Unity projects  
 ✅ Multi-platform artifact handling  
 ✅ Release and deployment automation  
-✅ Integration with Slack, Discord, and Teams for notifications
+✅ Integration with Slack & Discord for notifications
 
 It’s designed to work out of the box, but is fully modular and customizable for advanced setups.
 
