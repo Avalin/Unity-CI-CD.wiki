@@ -61,7 +61,8 @@ Here’s what the `CICD_PAT` enables:
 ✅ Accessing private repos or organization resources from scripts  
 ✅ Bypassing some permission limits of the default `GITHUB_TOKEN`
 
-Without this token, many cross-workflow or multi-repo automations will fail due to permission errors.
+The CICD dispatcher relies on being able to call another workflow from CLI. A regular Git token will not suffice for this.
+In order to modify the project to create releases, the CICD_PAT will also be necessary to have those permissions
 
 ---
 
