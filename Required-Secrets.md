@@ -1,5 +1,6 @@
-# UNITY_LICENSE: Unity License Setup for CI/CD 
+# UNITY_LICENSE
 
+## Unity License Setup for CI/CD 
 To run Unity builds and tests in this CI/CD pipeline, you **must activate a Unity license** for use inside GitHub Actions.
 
 This guide explains how to prepare and securely store your Unity license, depending on your license type.
@@ -44,7 +45,8 @@ Unfortunately no support for pro-licenses as of now, at least I haven't tested i
 
 ---
 
-# CICD_PAT: Personal Access Token for CI/CD
+# CICD_PAT
+## Personal Access Token for CI/CD
 
 To allow your GitHub Actions CI/CD pipeline to perform advanced tasks like triggering workflows, creating releases, or managing artifacts **across workflows or repositories**, you need to provide a **Personal Access Token (PAT)**.
 
