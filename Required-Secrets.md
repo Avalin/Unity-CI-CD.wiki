@@ -44,7 +44,7 @@ Go to your repository → **Settings → Secrets and variables → Actions → S
 
 Unfortunately no support for pro-licenses as of now, at least I haven't tested it.
 
-# 🔑 CICD_PAT: Personal Access Token for CI/CD
+# CICD_PAT: Personal Access Token for CI/CD
 
 To allow your GitHub Actions CI/CD pipeline to perform advanced tasks like triggering workflows, creating releases, or managing artifacts **across workflows or repositories**, you need to provide a **Personal Access Token (PAT)**.
 
@@ -93,12 +93,6 @@ Without this token, many cross-workflow or multi-repo automations will fail due 
 - Value: **Paste your PAT**
 
 ---
-
-### ⚠️ Important Notes
-
-- **Never hardcode the PAT** in your code or workflows! Always use `${{ secrets.CICD_PAT }}`.
-- **Limit scopes** only to what your CI/CD needs.
-- **Rotate/renew** the token before it expires to prevent pipeline failures.
 
 
 
