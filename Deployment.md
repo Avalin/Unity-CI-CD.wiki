@@ -26,6 +26,10 @@ Example setup (as shown in the screenshots):
 
 ---
 
+#### 🌍 GitHub Pages Example Setup
+
+_This what your pages settings page should look like._
+
 ![image](https://github.com/user-attachments/assets/389acc8b-2fbe-4033-b8ce-46cab1e7feb3)
 
 ---
