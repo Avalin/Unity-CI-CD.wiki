@@ -35,9 +35,9 @@ After activation, find the license file:
 
 3️⃣ **Add GitHub Secrets**  
 Go to your repository → **Settings → Secrets and variables → Actions → Secrets** → Add:
-- `UNITY_LICENSE` → Paste the full contents of your `.ulf` file.
 - `UNITY_EMAIL` → Your Unity account email.
 - `UNITY_PASSWORD` → Your Unity account password.
+- `UNITY_LICENSE` → Paste the full contents of your `.ulf` file.
 
 ✅ Done! Your CI/CD pipeline can now activate the license during test and build steps.
 
