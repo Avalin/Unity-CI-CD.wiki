@@ -1,4 +1,5 @@
-### 🌍 Unity WebGL Deployment
+# WebGL
+
 #### Setup GitHub Pages
 To successfully deploy your Unity WebGL build to GitHub Pages using this CI/CD pipeline, make sure your repository’s GitHub Pages settings are configured like this:
 
