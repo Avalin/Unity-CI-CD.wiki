@@ -40,9 +40,9 @@ Go to your repository → **Settings → Secrets and variables → Actions → S
 
 ✅ Done! Your CI/CD pipeline can now activate the license during test and build steps.
 
----
-
 Unfortunately no support for pro-licenses as of now, at least I haven't tested it.
+
+---
 
 # CICD_PAT: Personal Access Token for CI/CD
 
