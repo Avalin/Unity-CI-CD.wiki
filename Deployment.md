@@ -26,7 +26,7 @@ Example setup (as shown in the screenshots):
 
 ---
 
-#### 🌍 GitHub Pages Example Setup
+#### Example Setup
 
 _This what your pages settings page should look like._
 
