@@ -1,101 +1,114 @@
 # 🏷️ Versioning & Tagging Guide
 
-This page explains how the CI/CD pipelines handle **versioning**, **Git tagging**,  
+This guide explains how the CI/CD pipelines handle **versioning**, **Git tagging**,  
 and **release existence checks** for preview, release candidate, and release builds.
 
 ---
 
-## 🔖 Version Resolver
+## 🔖 Version Resolver Overview
 
-The `Version Resolver` workflow automatically determines the correct version string based on:
-
-✅ **Build type** → `preview`, `release_candidate`, or `release`  
-✅ **Git context** → tag push, branch, pull request, or manual dispatch  
-✅ **Manual version input** → when provided and valid
+The **Version Resolver** determines the correct version string for each CI/CD run based on:
+✅ The **build type** (`preview`, `release_candidate`, `release`)  
+✅ The **Git context** (tag push, branch, pull request, or manual trigger)  
+✅ Any **manual version override** provided
 
 It guarantees:
-- No accidental overwrites
-- Consistent version formats
-- Smart handling of tag pushes vs. manual triggers
+- Consistent and predictable version formats
+- Automatic handling of tag creation and release checks
+- Protection against accidental overwrites or duplicate releases
 
 ---
 
-## 📖 Versioning Rules
+## 📋 How It Works
 
-| Build Type            | Source Logic                                               | Resolved Example                |
-|-----------------------|-----------------------------------------------------------|---------------------------------|
-| **release**           | Tag push (`refs/tags/vX.Y.Z`) or manual input (`vX.Y.Z`)   | `v1.2.3`                        |
-| **release_candidate** | Tag push (`refs/tags/vX.Y.Z-rc.N`), manual input, or auto-generate next `-rc.N` | `v1.2.3-rc.1`                   |
-| **preview**           | Branch name, PR number, manual override, or commit SHA     | `main`, `manual-main`, `PR-0001`, `commit-abc123` |
-
-✅ **Manual override**
-- If `version` input is provided and matches the expected format, it’s used directly.
-- For RC builds, you can pass the full RC string (e.g., `v1.2.3-rc.4`) or a base (`v1.2.3`) to generate the next RC.
-
-✅ **RC auto-generation**
-- Uses `.github/scripts/versioning/version-generator-for-rc.sh`  
-to increment the next available `-rc.N` suffix.
-
-✅ **Tag push handling**
-- On `release` or `release_candidate` tag pushes,  
-the workflow **trusts the tag** and skips checking if a release exists (since Git won’t allow duplicate tags without a force push).
-
-✅ **Release existence check**
-- For non-tag-triggered builds, the workflow checks if the version already exists in GitHub releases  
-and **fails early** to prevent overwrite.
+| Build Type            | Version Format Example         | Tagging Behavior               |
+|-----------------------|-------------------------------|--------------------------------|
+| `preview`            | `main`, `manual-main`, `PR-0001`, `commit-abc123` | No tag created                |
+| `release_candidate`  | `v1.2.3-rc.1` (auto-increment) or provided `v1.2.3-rc.N` | Creates tag if missing        |
+| `release`           | `v1.2.3` (from tag or input)   | Creates tag if missing        |
 
 ---
 
-## 🛡️ Error Safeguards
+## 🛠️ Inputs
 
-| Scenario                                | Behavior                                                       |
-|-----------------------------------------|----------------------------------------------------------------|
-| Pushed tag (`vX.Y.Z` or `vX.Y.Z-rc.N`)  | Accepts the tag, skips duplicate check (Git ensures uniqueness) |
-| Manual `release` input without tag      | Requires valid `vX.Y.Z` format                                 |
-| Manual `release_candidate` input        | Accepts either full `vX.Y.Z-rc.N` or base `vX.Y.Z` (auto-increment) |
-| Duplicate version detected (non-tag)    | Fails early to block overwrite                                 |
+When triggering the workflow, provide:
 
----
+- `buildType`:  
+  - `preview` → non-tag, branch or PR-based builds  
+  - `release_candidate` → builds for `-rc.N` versions  
+  - `release` → final release builds
 
-## 🗃️ Tagging Flow
-
-| Build Type            | Tag Created?                               |
-|-----------------------|-------------------------------------------|
-| **preview**           | No tagging performed                      |
-| **release_candidate** | Tag like `v1.2.3-rc.1` created if missing |
-| **release**           | Tag like `v1.2.3` created if missing      |
-
-- Uses `.github/scripts/tagging/check-tag-exists.sh` and `.github/scripts/tagging/create-tag.sh`  
-to check and create tags when needed.
+- `version` (optional):  
+  - For `release`: must be `vX.Y.Z`  
+  - For `release_candidate`: can be `vX.Y.Z` (auto RC) or `vX.Y.Z-rc.N` (explicit RC)  
+  - For `preview`: can override with any identifier
 
 ---
 
-## 📄 Workflow Summary
+## ⚙️ Pipeline Behavior
 
-At the end of the pipeline, you get:
+✅ **Determine Version**  
+Uses the composite action `.github/actions/determine-version`  
+to calculate the correct version string based on Git ref, event type, and inputs.
 
-✅ **Build type & trigger**  
-✅ **Resolved version string**  
-✅ **Whether the GitHub tag/release already existed**  
-✅ **Warnings or failures on collisions**  
+✅ **Check for Existing Release**  
+For non-tag builds, uses `.github/actions/check-release-exists`  
+to avoid overwriting existing GitHub Releases.
 
-You can view this summary directly in the **GitHub Actions run summary**.
+✅ **Create Tag if Needed**  
+For `release` and `release_candidate` builds,  
+uses `.github/actions/check-tag-exists` and `.github/actions/create-tag`  
+to ensure the correct tag exists.
+
+✅ **Summarize Results**  
+Writes a structured summary directly into the GitHub Actions run summary (`GITHUB_STEP_SUMMARY`)  
+with details like:
+- Build type
+- Trigger event
+- Final resolved version
+- Tag/release status
+
+---
+
+## 🔐 Safeguards
+
+| Situation                                    | System Behavior                                  |
+|---------------------------------------------|------------------------------------------------|
+| Duplicate Git tag (on push)                 | Accepted — Git prevents true duplicates        |
+| Duplicate GitHub Release (non-tag builds)   | Fails early to avoid overwrite                |
+| Invalid manual version input                | Fails with clear error                        |
+| Missing required version (release builds)   | Fails with prompt to provide or push a tag    |
 
 ---
 
-## 💡 Practical Notes
+## 💡 Usage Examples
 
-- **Manual dispatch**:
-  - You can trigger `workflow_dispatch` with:
-    - `buildType: release` + `version: v1.2.3`
-    - `buildType: release_candidate` + `version: v1.2.3` (auto RC) or `v1.2.3-rc.4` (exact RC)
-  
-- **Tag pushes**:
-  - Git tags like `v1.2.3` or `v1.2.3-rc.1` skip release existence checks (since Git itself blocks duplicates).
-  - If force-pushing tags, be aware: the system assumes you know what you’re doing.
+- Manual workflow dispatch:
+  - `buildType: release` + `version: v1.2.3`
+  - `buildType: release_candidate` + `version: v1.2.3` (auto-rc) or `v1.2.3-rc.4` (explicit RC)
 
-- **RC versioning script**:
-  - Located at `.github/scripts/versioning/version-generator-for-rc.sh`,  
-  this script scans existing tags and generates the next available `-rc.N`.
+- Tag push trigger:
+  - Push `v1.2.3` → pipeline picks up release build  
+  - Push `v1.2.3-rc.1` → pipeline picks up RC build
+
+- Pull request or branch build:
+  - PR → `PR-0001`  
+  - Branch → `main` or `manual-main`
 
 ---
+
+## 📂 Key Files & Actions
+
+| Component                             | Purpose                                     |
+|---------------------------------------|-------------------------------------------|
+| `.github/actions/determine-version`   | Resolve correct version string            |
+| `.github/actions/check-release-exists`| Check if GitHub Release already exists    |
+| `.github/actions/check-tag-exists`    | Check if Git tag exists                   |
+| `.github/actions/create-tag`          | Create new tag if missing                 |
+| `.github/scripts/generate-version-for-rc.sh` | Auto-increment RC suffixes (e.g., `-rc.1`) |
+
+---
+
+✅ With this system, you get **clean, automated, and safe versioning**  
+for all your Unity CI/CD builds, without manual intervention or risky overrides.
+
