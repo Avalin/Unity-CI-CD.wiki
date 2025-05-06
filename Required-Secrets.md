@@ -85,17 +85,9 @@ In order to modify the project to create releases, the CICD_PAT will also be nec
 
 6️⃣ **Generate Token** → Copy it **once** (you won’t be able to see it again)
 
----
-
-### 🔐 Add the Token to GitHub Secrets
-
-1️⃣ Go to your repository → **Settings → Secrets and variables → Actions → Secrets**
-
-2️⃣ **Add new secret**:
-- Name: `CICD_PAT`
-- Value: **Paste your PAT**
-
----
+7️⃣ **Add GitHub Secrets**  
+Go to your repository → **Settings → Secrets and variables → Actions → Secrets** → Add:
+- `CICD_PAT` → **Paste your PAT into the value field**
 
 
 
