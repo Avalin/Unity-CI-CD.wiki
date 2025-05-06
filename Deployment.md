@@ -1,6 +1,6 @@
 # WebGL
 
-#### Setup GitHub Pages
+### Setup GitHub Pages
 To successfully deploy your Unity WebGL build to GitHub Pages using this CI/CD pipeline, make sure your repository’s GitHub Pages settings are configured like this:
 
 ✅ **Source:**  
@@ -28,10 +28,18 @@ Example setup (as shown in the screenshots):
 
 ---
 
-#### Example Setup
+### Example Setup
 
 _This what your pages settings page should look like._
 
 ![image](https://github.com/user-attachments/assets/389acc8b-2fbe-4033-b8ce-46cab1e7feb3)
 
 ---
+
+# Steam
+# AppCenter
+# AWS S3
+# Firebase
+# TestFlight
+# Itch.io
+# Custom Server
