@@ -99,12 +99,12 @@ with details like:
 
 ## 📂 Key Files & Actions
 
-| Component                             | Purpose                                     |
-|---------------------------------------|-------------------------------------------|
-| `.github/actions/determine-version`   | Resolve correct version string            |
-| `.github/actions/check-release-exists`| Check if GitHub Release already exists    |
-| `.github/actions/check-tag-exists`    | Check if Git tag exists                   |
-| `.github/actions/create-tag`          | Create new tag if missing                 |
+| Component                               | Purpose                                     |
+|-----------------------------------------|-------------------------------------------|
+| `.github/actions/resolve-build-version` | Resolve correct version string            |
+| `.github/actions/check-release-exists`  | Check if GitHub Release already exists    |
+| `.github/actions/check-tag-exists`      | Check if Git tag exists                   |
+| `.github/actions/create-tag`            | Create new tag if missing                 |
 | `.github/scripts/generate-version-for-rc.sh` | Auto-increment RC suffixes (e.g., `-rc.1`) |
 
 ---
