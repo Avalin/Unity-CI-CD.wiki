@@ -1,4 +1,4 @@
-### 📣 Example Notifications
+## 📣 Example Notifications
 
 The pipeline supports optional notifications to **Slack** and **Discord** using webhooks.  
 When configured, it sends detailed messages after each pipeline run.
