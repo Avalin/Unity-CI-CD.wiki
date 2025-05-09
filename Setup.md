@@ -16,6 +16,9 @@ You **must** add these under your repository:
 | `UNITY_PASSWORD`    | Unity account password                             |
 | `CICD_PAT`          | GitHub Personal Access Token for workflow dispatch |
 
+> 📖 **See detailed setup for each secret:**  
+> [Required Secrets](https://github.com/Avalin/Unity-CI-Templates/wiki/Required-Secrets)
+
 ---
 
 ### ⚙️ Optional Secrets (Per Deploy Target)
@@ -32,9 +35,6 @@ Depending on your deploy targets, you may also need:
 | `AWS_ACCESS_KEY_ID`     | AWS key for S3 deploy                    |
 | `AWS_SECRET_ACCESS_KEY` | AWS secret for S3 deploy                 |
 | *(and others — see [Deployment Guide](Deployment))* | |
-
-> 📖 **See detailed setup for each secret:**  
-> [Required Secrets](https://github.com/Avalin/Unity-CI-Templates/wiki/Required-Secrets)
 
 ---
 
