@@ -5,7 +5,6 @@
 - [🛠 Setup & Configuration](Setup)
 - [🔗 Supported Platforms](Supported-Platforms)
 - [🎯 Roadmap](Roadmap)
-- [💬 Discussions](https://github.com/avalin/unity-ci-templates/discussions)
 - [❓ FAQ](FAQ)
 
 ---
