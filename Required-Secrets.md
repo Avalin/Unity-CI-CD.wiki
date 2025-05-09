@@ -1,4 +1,19 @@
-# UNITY_LICENSE
+## 🔐 Secrets Setup
+
+Can be found under:
+
+`Settings → Secrets and variables → Actions → Secrets`
+
+| Secret Name      | Required | Description |
+|------------------|-------------|-------------|
+| `CICD_PAT`       | ✅ | A Personal Access Token with 'repo' and 'workflow' permissions |
+| `UNITY_EMAIL`    | ✅ | Unity account email |
+| `UNITY_PASSWORD` | ✅ | Unity account password |
+| `UNITY_LICENSE`  | ✅ | Raw `.ulf` license contents |
+| `DISCORD_WEBHOOK` | ❌ | Discord Webhook URL for optional CI notifications |
+| `SLACK_WEBHOOK`  | ❌ | Slack Webhook URL for optional CI notifications |
+
+## UNITY_LICENSE
 
 ## Unity License Setup for CI/CD 
 To run Unity builds and tests in this CI/CD pipeline, you **must activate a Unity license** for use inside GitHub Actions.
@@ -45,7 +60,7 @@ Unfortunately no support for pro-licenses as of now, at least I haven't tested i
 
 ---
 
-# CICD_PAT
+## CICD_PAT
 ## Personal Access Token for CI/CD
 
 To allow your GitHub Actions CI/CD pipeline to perform advanced tasks like triggering workflows, creating releases, or managing artifacts **across workflows or repositories**, you need to provide a **Personal Access Token (PAT)**.
