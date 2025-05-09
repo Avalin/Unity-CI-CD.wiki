@@ -1,3 +1,11 @@
+# Supported Targets
+
+- 🔗 [itch.io Setup Guide](https://itch.io/docs/butler/)
+- 🔗 [Steam Setup Guide](https://partner.steamgames.com/doc/sdk/uploading)
+- 🔗 [Firebase Setup Guide](https://firebase.google.com/docs/hosting)
+
+(Might not work out of the box, feel free to expand on these features if anything is missing)
+
 # WebGL
 
 ### Setup GitHub Pages
