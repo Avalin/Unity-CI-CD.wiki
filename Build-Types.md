@@ -79,17 +79,6 @@ This allows flexible RC pipelines without requiring the exact RC tag to be inser
 
 ---
 
-### 🛠️ Final Output
-
-Once resolved, the build type is set as:
-
-- Environment variable → `BUILD_TYPE`
-- Step output → `buildType`
-
-These values can be used in downstream jobs or steps to control logic, like which deployment targets are triggered, whether to upload artifacts, or how to format release notes.
-
----
-
 ### 💡 Example Use Cases
 
 ✅ **Preview Build (Pull Request)**  
