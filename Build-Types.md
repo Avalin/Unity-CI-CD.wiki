@@ -92,13 +92,25 @@ These values can be used in downstream jobs or steps to control logic, like whic
 
 ### 💡 Example Use Cases
 
-✅ **Preview Build**  
+✅ **Preview Build (Pull Request)**  
 A developer opens a pull request → `buildType=preview`
 
-✅ **Release Candidate**  
+✅ **Preview Build (Manual Dispatch)**  
+A developer manually dispatches the workflow  
+and explicitly selects `preview` from the `buildType` dropdown → `buildType=preview`
+
+✅ **Release Candidate (Manual Dispatch)**  
+A developer manually dispatches the workflow  
+with `buildType=release_candidate` and base version `v2.0.0` → system calculates `v2.0.0-rc.N`
+
+✅ **Release Candidate (Tag Push)**  
 A tag like `v2.0.0-rc.3` is pushed → `buildType=release_candidate`
 
-✅ **Final Release**  
+✅ **Final Release (Manual Dispatch)**  
+A developer manually dispatches the workflow  
+with `buildType=release` and version `v2.0.0` → `buildType=release`
+
+✅ **Final Release (Tag Push)**  
 A tag like `v2.0.0` is pushed → `buildType=release`
 
 ---
