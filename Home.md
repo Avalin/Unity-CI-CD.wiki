@@ -27,19 +27,6 @@ It’s designed to work out of the box, but is fully modular and customizable fo
 
 ---
 
-## 📐 Architecture Overview
-```text
-[ Dispatcher ]
-    ↓
-[ Metadata Preparation ]
-    ↓
-[ CI/CD Pipeline ]
-    ├── 🧪 Tests (EditMode + PlayMode)
-    ├── 🛠️ Build (matrix by platform)
-    ├── 📦 Release (GitHub Releases for tags/RCs)
-    ├── 🌍 Deploy (gh-pages, itch.io, etc.)
-    └── 🔔 Notify (Discord, Slack)
-
 ## 💬 Need Help?
 
 If you encounter issues or want to contribute improvements, open an issue or pull request in the main repository.
