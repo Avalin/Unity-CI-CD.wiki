@@ -36,8 +36,10 @@ If a **manual override** is provided via input (`BUILD_TYPE_OVERRIDE`),
 - `release_candidate`
 - `release`
 
-If an invalid value is passed,  
-⚠️ it is **ignored** and the system falls back to automatic detection.
+Invalid or unsupported types are **not allowed**  
+because workflows are only dispatched by **explicit, validated choice**  
+(e.g., through a manual dispatch form with dropdowns or options).  
+This guarantees no accidental or invalid values go in.
 
 ---
 
@@ -58,6 +60,22 @@ This ensures:
 - Pull requests **always** run as previews.
 - Tagged pushes (matching version or RC patterns) **trigger releases**.
 - Regular branch pushes **default to previews**.
+
+---
+
+### ⚠️ Semantic Versioning (SemVer) Requirements
+
+The system **requires** SemVer-compliant tags for releases and release candidates:
+
+✅ **Release Tags:**  
+- Must follow `vX.Y.Z` (e.g., `v1.2.3`)
+
+✅ **Release Candidate Tags:**  
+- Should ideally follow `vX.Y.Z-rc.N` (e.g., `v1.2.3-rc.1`)  
+- If you dispatch only `v1.2.3` and set `release_candidate` as the build type,  
+  the system **can automatically calculate the `-rc.N` suffix** internally.
+
+This allows flexible RC pipelines without requiring the exact RC tag to be inserted.
 
 ---
 
