@@ -1,4 +1,4 @@
-# Supported Targets
+# Setup Guides
 
 - 🔗 [itch.io Setup Guide](https://itch.io/docs/butler/)
 - 🔗 [Steam Setup Guide](https://partner.steamgames.com/doc/sdk/uploading)
