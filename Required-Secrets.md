@@ -1,4 +1,4 @@
-## 🔐 Secrets Setup
+# 🔐 Secrets Setup
 
 Can be found under:
 
@@ -13,7 +13,7 @@ Can be found under:
 | `DISCORD_WEBHOOK` | ❌ | Discord Webhook URL for optional CI notifications |
 | `SLACK_WEBHOOK`  | ❌ | Slack Webhook URL for optional CI notifications |
 
-### 🔐 Deployment Target Secrets
+## 🔐 Deployment Target Secrets
 
 These are the required secrets for each optional deploy target, only include if needed:
 
