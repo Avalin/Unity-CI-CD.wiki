@@ -30,3 +30,17 @@ This system is split into **five main stages**:
 | 📦 Step 3 - Release    | Uploads artifacts to GitHub Releases (if release-type)        |
 | 🌍 Step 4 - Deploy     | Deploys to targets like GitHub Pages, itch.io, Firebase, S3, Steam |
 | 📣 Step 5 - Notify     | Sends notifications to Slack, Discord, and writes summaries    |
+
+## 📐 Architecture Overview
+```text
+[ Dispatcher ]
+    ↓
+[ Metadata Preparation ]
+    ↓
+[ CI/CD Pipeline ]
+    ├── 🧪 Tests (EditMode + PlayMode)
+    ├── 🛠️ Build (matrix by platform)
+    ├── 📦 Release (GitHub Releases for tags/RCs)
+    ├── 🌍 Deploy (gh-pages, itch.io, etc.)
+    └── 🔔 Notify (Discord, Slack)
+```
