@@ -1,4 +1,4 @@
-## ⚙️ Repository Variables
+# ⚙️ Repository Variables
 
 They can be found under:
 
