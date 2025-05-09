@@ -33,6 +33,9 @@ Depending on your deploy targets, you may also need:
 | `AWS_SECRET_ACCESS_KEY` | AWS secret for S3 deploy                 |
 | *(and others — see [Deployment Guide](Deployment))* | |
 
+> 📖 **See detailed setup for each secret:**  
+> [Required Secrets](https://github.com/Avalin/Unity-CI-Templates/wiki/Required-Secrets)
+
 ---
 
 ### 🔧 Configurable Variables
