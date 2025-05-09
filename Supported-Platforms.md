@@ -2,8 +2,6 @@
 
 This page lists the currently supported build and deploy targets in the **Unity-CI-Templates** pipeline.
 
-> ✅ **Note:** Some deploy targets are fully tested, while others are available but still experimental.
-
 ---
 
 ## 🛠 Supported Build Targets
@@ -31,6 +29,10 @@ This page lists the currently supported build and deploy targets in the **Unity-
 | App Center        | ⚠ Experimental | Requires App Center API token and app setup |
 | TestFlight        | ⚠ Experimental | Requires Apple API key and private key |
 | Custom Server (SCP/Rsync) | ✅ Supported  | Uploads to user-provided servers over SSH |
+
+
+> 📖 **See detailed setup for each deploy target:**  
+> [Deployment Guide](https://github.com/Avalin/Unity-CI-Templates/wiki/Deployment)
 
 ---
 
