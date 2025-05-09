@@ -8,7 +8,7 @@ A modular, production-ready GitHub Actions pipeline for Unity projects.
 ## 📚 What’s Inside
 
 - **Required Secrets** → List of necessary secrets (like `UNITY_LICENSE`, `CICD_PAT`) and how to set them up
-- **Required Variables** → Configurable inputs and variables for customizing pipeline behavior
+- **Required Variables** → Configurable inputs and variables for customizing pipeline behavior (Optional)
 - **Deployment** → Step-by-step guide for deploying to supported platforms (GitHub Pages, itch.io, Firebase, etc.)
 - **Versioning & Tagging** → Explanation of the automated versioning, tagging, and release management system
 
