@@ -15,7 +15,7 @@ Can be found under:
 
 ## UNITY_LICENSE
 
-## Unity License Setup for CI/CD 
+### Unity License Setup for CI/CD 
 To run Unity builds and tests in this CI/CD pipeline, you **must activate a Unity license** for use inside GitHub Actions.
 
 This guide explains how to prepare and securely store your Unity license, depending on your license type.
@@ -24,7 +24,7 @@ This guide explains how to prepare and securely store your Unity license, depend
 
 ---
 
-### 🎮 Supported License Types
+#### 🎮 Supported License Types
 
 | License Type              | Setup Section                        |
 |---------------------------|-------------------------------------|
@@ -34,7 +34,7 @@ This guide explains how to prepare and securely store your Unity license, depend
 
 ---
 
-### 🏗️ Personal License Setup
+#### 🏗️ Personal License Setup
 
 Use this if you’re using the **free** Unity Personal license.
 
@@ -61,7 +61,7 @@ Unfortunately no support for pro-licenses as of now, at least I haven't tested i
 ---
 
 ## CICD_PAT
-## Personal Access Token for CI/CD
+### Personal Access Token for CI/CD
 
 To allow your GitHub Actions CI/CD pipeline to perform advanced tasks like triggering workflows, creating releases, or managing artifacts **across workflows or repositories**, you need to provide a **Personal Access Token (PAT)**.
 
@@ -69,7 +69,7 @@ By default, GitHub Actions only has access to the built-in `${{ secrets.GITHUB_T
 
 ---
 
-### 📋 Why Do We Need `CICD_PAT`?
+#### 📋 Why Do We Need `CICD_PAT`?
 
 Here’s what the `CICD_PAT` enables:
 ✅ Triggering other workflows (e.g., `workflow_dispatch` from one workflow to another)  
@@ -83,26 +83,21 @@ In order to modify the project to create releases, the CICD_PAT will also be nec
 
 ---
 
-### 🔨 How to Create `CICD_PAT`
+#### 🔨 How to Create `CICD_PAT`
 
-1️⃣ **Go to GitHub → Your Profile → Settings → Developer Settings → Personal Access Tokens → Tokens (classic)**  
-👉 **Direct Link:** [https://github.com/settings/tokens](https://github.com/settings/tokens)
-
-2️⃣ **Click “Generate new token (classic)”**
-
-3️⃣ **Name your token** something clear, e.g., `cicd-pat`
-
-4️⃣ **Set Expiration** → Choose a reasonable expiration (recommend renewing regularly)
-
-5️⃣ **Select Scopes (Permissions):**
-- ✅ `repo` → Full control of private repositories (needed for workflows touching code, releases, or artifacts)
-- ✅ `workflow` → Update GitHub Action workflows, trigger workflow runs
-
-6️⃣ **Generate Token** → Copy it **once** (you won’t be able to see it again)
-
-7️⃣ **Add GitHub Secrets**  
-Go to your repository → **Settings → Secrets and variables → Actions → Secrets** → Add:
-- `CICD_PAT` → **Paste your PAT into the value field**
+1️⃣ **Go to GitHub → Your Profile → Settings → Developer Settings → Personal Access Tokens → Tokens (classic)** <br/>
+👉 **Direct Link:** [https://github.com/settings/tokens](https://github.com/settings/tokens) <br/>
+2️⃣ **Click “Generate new token (classic)”** <br/>
+3️⃣ **Name your token** something clear, e.g., `cicd-pat` <br/>
+4️⃣ **Set Expiration** → Choose a reasonable expiration (recommend renewing regularly) <br/>
+5️⃣ **Select Scopes (Permissions):** <br/>
+- ✅ `repo` → Full control of private repositories (needed for workflows touching code, releases, or artifacts) <br/>
+- ✅ `workflow` → Update GitHub Action workflows, trigger workflow runs <br/>
+6️⃣ **Generate Token** → Copy it **once** (you won’t be able to see it again) <br/>
+7️⃣ **Add GitHub Secrets** <br/>
+Go to your repository → **Settings → Secrets and variables → Actions → Secrets** → Add: <br/>
+Title: `CICD_PAT` <br/>
+Value: **Paste your PAT into the value field**
 
 
 
