@@ -108,5 +108,5 @@ A tag like `v2.0.0` is pushed → `buildType=release`
 
 If you’re unsure which build type your workflow will resolve to, check:
 
-- The workflow logs → look for the **Resolved build type** log line.
+- The workflow logs → look for the **Resolved build type** log line. In the dispatcher, you'll find it in the `Prepare Metadata` workflow.
 - The value of `$BUILD_TYPE` or `$buildType` in later workflow steps.
