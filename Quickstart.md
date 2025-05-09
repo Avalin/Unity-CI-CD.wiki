@@ -1,3 +1,14 @@
+## 🚀 Overview
+
+This system is split into **five main stages**:
+
+| Stage               | Purpose                                                      |
+|---------------------|-------------------------------------------------------------|
+| **Dispatcher**      | Entry point for triggering builds, from manual or auto triggers |
+| **CI/CD Pipeline**  | Main workflow that handles test, build, release, deploy, notify |
+| **Redeployer**      | Redeploy artifacts from an existing GitHub Release            |
+| **Step Workflows**  | Modular `workflow_call` templates for each stage             |
+
 ## 🚀 Getting Started
 
 1️⃣ Make sure your Unity project is in a GitHub repository<br/>
