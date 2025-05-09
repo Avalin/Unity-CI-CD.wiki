@@ -11,12 +11,14 @@
 ### 🤩 Modular Reusable Templates
 
 ##### Each stage is its own reusable `workflow_call`:
-
-| Step                  | What it does                                                   |
-|-----------------------|----------------------------------------------------------------|
-| 📋 Step 1 - Test       | Runs EditMode + PlayMode Unity tests and summarizes results    |
-| 🧩 Step 2 - Build      | Builds Unity project for multiple platforms (matrixed)         |
-| 📦 Step 3 - Release    | Uploads artifacts to GitHub Releases (if release-type)        |
-| 🌍 Step 4 - Deploy     | Deploys to targets like GitHub Pages, itch.io, Firebase, S3, Steam |
-| 📣 Step 5 - Notify     | Sends notifications to Slack, Discord, and writes summaries    |
-
+| File | Purpose |
+|------|---------|
+| `step-0-analyze.yml`          | Runs static analysis using `dotnet format` |
+| `step-1-test.yml`             | Detects and runs Unity tests |
+| `step-2-build.yml`            | Builds for up to multiple targets |
+| `step-3-release.yml`          | Publishes GitHub releases |
+| `step-4-deploy.yml`           | Deploys to platforms like itch.io, S3, Steam, etc. |
+| `step-5-notify.yml`           | Sends Discord, Slack, and Teams notifications |
+| `unity-tests-detection.yml`   | Detects if EditMode / PlayMode tests exist |
+| `unity-tests-runner.yml`      | Runs Unity tests for specified mode |
+| `unity-license-uploader.yml`  | Uploads Unity `.ulf` license |
