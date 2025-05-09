@@ -1,37 +1,44 @@
 ## 🚀 Overview
 
-The most important workflows for you to get to know:
+This guide introduces the key workflows you’ll use in Unity-CI-Templates.
 
-#### 🚀 Getting Started
+---
 
-1️⃣ Make sure your Unity project is in a GitHub repository<br/>
-2️⃣ Copy the required GitHub Actions workflows from the [CICD_Workflows folder](https://github.com/Avalin/Unity-CI-Templates/tree/main/CICD_Workflows)<br/>
-2️⃣ Add it to your repository at path: **.github** → **workflows** (create folders if they're missing)<br/>
-3️⃣ Configure the needed secrets and variables<br/>
-4️⃣ Review the wiki pages here to understand the versioning, deployment, and customization options<br/>
+### 🚀 Getting Started
 
-#### 🚀 Main Workflows
+1️⃣ Ensure your Unity project is in a GitHub repository  
+2️⃣ Copy the required GitHub Actions workflows from the [CICD_Workflows folder](https://github.com/Avalin/Unity-CI-Templates/tree/main/CICD_Workflows)  
+3️⃣ Add them to your repository at path: **.github → workflows** (create folders if missing)  
+4️⃣ Configure the required secrets and optional variables  
+5️⃣ Review the wiki pages here to understand versioning, deployment, and customization
 
-| Stage               | Purpose                                                      |
-|---------------------|-------------------------------------------------------------|
-| **Dispatcher**      | Entry point for triggering builds, from manual or auto triggers |
-| **CI/CD Pipeline**  | Main workflow that handles test, build, release, deploy, notify |
-| **Redeployer**      | Redeploy artifacts from an existing GitHub Release            |
-| **Step Workflows**  | Modular `workflow_call` templates for each stage             |
+---
 
+### 🚀 Main Workflows
 
-#### 🚀 The Five CI/CD Steps
-This system is split into **five main stages**:
+| Stage               | Purpose                                                        |
+|---------------------|----------------------------------------------------------------|
+| **Dispatcher**      | Entry point for triggering builds (manual or auto triggers)    |
+| **CI/CD Pipeline**  | Main workflow that runs tests, builds, releases, deploys, notifies |
+| **Redeployer**      | Redeploys artifacts from an existing GitHub Release            |
+| **Step Workflows**  | Modular `workflow_call` templates for each stage               |
 
-| Step                  | What it does                                                   |
-|-----------------------|----------------------------------------------------------------|
-| 📋 Step 1 - Test       | Runs EditMode + PlayMode Unity tests and summarizes results    |
-| 🧩 Step 2 - Build      | Builds Unity project for multiple platforms (matrixed)         |
-| 📦 Step 3 - Release    | Uploads artifacts to GitHub Releases (if release-type)        |
+---
+
+### 🚀 The Five CI/CD Steps
+
+| Step                  | What it does                                                    |
+|-----------------------|-----------------------------------------------------------------|
+| 📋 Step 1 - Test       | Runs EditMode + PlayMode Unity tests and summarizes results     |
+| 🧩 Step 2 - Build      | Builds Unity project for multiple platforms (matrix builds)     |
+| 📦 Step 3 - Release    | Uploads artifacts to GitHub Releases (if using release-type)   |
 | 🌍 Step 4 - Deploy     | Deploys to targets like GitHub Pages, itch.io, Firebase, S3, Steam |
-| 📣 Step 5 - Notify     | Sends notifications to Slack, Discord, and writes summaries    |
+| 📣 Step 5 - Notify     | Sends notifications to Slack, Discord, and writes summaries     |
 
-## 📐 Architecture Overview
+---
+
+### 📐 Architecture Overview
+
 ```text
 [ Dispatcher ]
     ↓
