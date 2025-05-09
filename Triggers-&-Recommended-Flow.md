@@ -1,4 +1,4 @@
-## 🚦 Trigger Matrix & Recommended Flow
+## 🚦 Trigger Matrix
 
 | Trigger                  | What It Runs                                                            |
 |--------------------------|------------------------------------------------------------------------|
