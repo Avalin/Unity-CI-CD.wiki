@@ -8,7 +8,7 @@
 
 ---
 
-### ✅ Recommended Workflow
+## ✅ Recommended Workflow
 
 1. 🔀 **Open a Pull Request**  
    Triggers unit tests to catch issues early.
