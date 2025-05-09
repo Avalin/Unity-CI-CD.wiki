@@ -55,5 +55,3 @@ If you want to add support for a new platform or deploy target:
 
 ---
 
-> 💡 **Tip:** Always test deploy targets in a safe sandbox environment before pushing to production.
-
