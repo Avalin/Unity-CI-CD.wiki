@@ -21,14 +21,14 @@ This page lists the currently supported build and deploy targets in the **Unity-
 
 | Deploy Target     | Status        | Notes                                  |
 |-------------------|---------------|----------------------------------------|
-| GitHub Pages      | ✅ Tested     | For WebGL builds, deploys to `gh-pages` |
+| GitHub Pages      | ✅ Supported  | For WebGL builds, deploys to `gh-pages` |
 | itch.io           | ⚠ Experimental | Uses Butler CLI for uploads            |
 | Firebase Hosting  | ⚠ Experimental | Requires Firebase token and project setup |
 | AWS S3           | ⚠ Experimental | Requires AWS credentials + bucket      |
 | Steam (SteamCMD)  | ⚠ Experimental | Needs Steam credentials + app setup    |
 | App Center        | ⚠ Experimental | Requires App Center API token and app setup |
 | TestFlight        | ⚠ Experimental | Requires Apple API key and private key |
-| Custom Server (SCP/Rsync) | ✅ Supported  | Uploads to user-provided servers over SSH |
+| Custom Server (SCP/Rsync) | ⚠ Experimental  | Uploads to user-provided servers over SSH |
 
 
 > 📖 **See detailed setup for each deploy target:**  
