@@ -36,15 +36,6 @@ This page lists the currently supported build and deploy targets in the **Unity-
 
 ---
 
-## 🚀 Adding New Platforms
-
-If you want to add support for a new platform or deploy target:
-1. Open a [discussion](https://github.com/avalin/unity-ci-templates/discussions) to suggest or propose it.
-2. Check if there’s a community-contributed extension.
-3. Fork the repo and try implementing it — contributions are welcome!
-
----
-
 ## 🏗 Requirements by Platform
 
 | Platform         | Special Requirements                             |
