@@ -38,18 +38,6 @@ Depending on your deploy targets, you may also need:
 
 ---
 
-### 🔧 Configurable Variables
-
-The pipeline resolves **parameters** from three layers (highest → lowest priority):
-
-| Layer                          | Description                                                              |
-|--------------------------------|--------------------------------------------------------------------------|
-| 🥇 **Workflow Dispatch Inputs** | Passed when manually running workflows via the GitHub UI or CLI           |
-| 🥈 **Repository Variables**     | Set under `Settings → Variables → Actions` in your GitHub repository      |
-| 🥉 **Config Files**             | Fallback defaults stored in `.github/config/*.json` (e.g., `defaults.json`) |
-
----
-
 ### 📋 Example Parameters
 
 | Parameter             | Description                                   |
@@ -76,20 +64,25 @@ For fallback defaults, you can create these files in `.github/config`:
 
 ---
 
-### 🏆 Priority Resolution Order
+### 🏆 Parameter Resolution Priority
 
-When the pipeline resolves parameters, it uses:
+When the pipeline resolves parameters (like `unityVersion`, `buildType`, `deployTargets`), it follows this **priority order**:
 
-| Priority Rank | Source                   |
-|---------------|--------------------------|
-| 🥇 1          | Workflow Dispatch Inputs |
-| 🥈 2          | Repository Variables     |
-| 🥉 3          | Config File Defaults     |
+| Priority Rank | Source                   | Description                                                              |
+|---------------|--------------------------|--------------------------------------------------------------------------|
+| 🥇 1          | Workflow Dispatch Inputs | Passed when manually running workflows via the GitHub UI or `gh workflow run` |
+| 🥈 2          | Repository Variables     | Set under `Settings → Variables → Actions` in your GitHub repository      |
+| 🥉 3          | Config Files             | Fallback defaults stored in `.github/config/*.json` (e.g., `defaults.json`) |
 
 For example:
-- If you set `inputs.unityVersion` in a manual run, it **overrides** both the `UNITY_VERSION` repo variable and `defaults.json`.
-- If no manual input is provided, the pipeline uses the repo variable.
-- If neither is provided, it falls back to the config file.
+- If you set `inputs.unityVersion` in a manual run, it **overrides** both the `UNITY_VERSION` repo variable and the defaults in the config file.
+- If no manual input is provided, the pipeline checks for a repository variable.
+- If neither is provided, the pipeline falls back to the config file.
+
+> **Tip:**  
+> You can check or change repository variables under **GitHub → Settings → Variables → Actions**.  
+> Config files live in `.github/config/` and define project-wide defaults.
+
 
 ---
 
