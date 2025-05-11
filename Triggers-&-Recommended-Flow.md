@@ -25,5 +25,5 @@ git push origin v1.2.3
 ```
 
 > 🛠️ Curious how the dispatcher sets everything up?  
-> [See full explanation of inputs & workflow orchestration →](./Trigger-Internals-&-Input-Config)
+> [See full explanation of inputs & workflow orchestration →](./Trigger-Architecture-&-Input-Config)
 
