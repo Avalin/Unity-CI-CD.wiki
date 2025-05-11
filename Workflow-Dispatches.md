@@ -9,8 +9,8 @@ This page explains how to manually trigger Unity CI/CD workflows using:
 
 | Input Name      | Type    | Description                             |
 |-----------------|---------|-----------------------------------------|
-| unityVersion    | string  | Unity version to use (e.g. `2022.3.10f1`) |
 | buildType       | string  | One of `preview`, `release_candidate`, `release` |
+| skipTests       | string  | Whether tests should be skipped or not this time, defaults to your repo or config setup |
 | buildTargets    | string  | JSON array (e.g., `["WebGL"]`)          |
 | deployTargets   | string  | JSON array (e.g., `["gh-pages"]`)       |
 
@@ -25,7 +25,8 @@ This page explains how to manually trigger Unity CI/CD workflows using:
 ## 🧪 Example CLI
 
 ```bash
-gh workflow run build.yml \
-  --field unityVersion="2022.3.10f1" \
+gh workflow run ci-cd-dispatcher.yml \
   --field buildType="preview" \
+  --field skipTests="default" \
   --field buildTargets='["WebGL"]'
+  --field deployTargets='["gh-pages"]'
