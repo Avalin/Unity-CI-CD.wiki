@@ -83,16 +83,3 @@ For example:
 > **Tip:**  
 > You can check or change repository variables under **GitHub → Settings → Variables → Actions**.  
 > Config files live in `.github/config/` and define project-wide defaults.
-
-
----
-
-### ✅ Manual Dispatch Example
-
-```yaml
-workflow_dispatch:
-  inputs:
-    buildType: preview / release_candidate / release
-    skipTests: default / true / false
-    deployTargets: ["gh-pages", "itch.io", ...]
-    buildTargets: ["WebGL", "iOS", ...]
