@@ -9,7 +9,7 @@ This guide introduces the key workflows you’ll use in Unity-CI-Templates.
 1️⃣ Ensure your Unity project is in a GitHub repository  
 2️⃣ Copy the required GitHub Actions workflows from the [CICD_Workflows folder](https://github.com/Avalin/Unity-CI-Templates/tree/main/CICD_Workflows)  
 3️⃣ Add them to your repository at path: **.github → workflows** (create folders if missing)  
-4️⃣ Configure the [required secrets](https://github.com/Avalin/Unity-CI-Templates/wiki/Required-Secrets) and optional [repository variables](https://github.com/Avalin/Unity-CI-Templates/wiki/Repository-Variables) <br/>
+4️⃣ Configure the [required secrets](https://github.com/Avalin/Unity-CI-Templates/wiki/Required-Secrets) and optional [repository variables](https://github.com/Avalin/Unity-CI-Templates/wiki/Repository-Variables) (at least read them to understand the dispatch inputs) <br/>
 5️⃣ Try dispatching the `ci-cd-dispatcher.yml` workflow or push a Git tag using semver to see the pipeline in action! <br/>
 
 ---
