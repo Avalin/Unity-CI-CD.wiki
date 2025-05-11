@@ -26,4 +26,4 @@ They can be found under:
 | Variable Name               | Full JSON strings |
 |-----------------------------|-------------|
 | `DEPLOY_TARGETS`  | ["itch.io", "appcenter", "firebase", "s3", "gh-pages", "steam", "testflight", "custom-server"]  
-| `BUILD_TARGETS`  | ["Android", "WebGL", "StandaloneLinux64", "StandaloneWindows", "StandaloneWindows64", "StandaloneOSX", "iOS"]
+| `BUILD_TARGETS`  | ["Android", "WebGL", "StandaloneLinux64-Client", "StandaloneLinux64-Server", "StandaloneWindows", "StandaloneWindows64", "StandaloneOSX", "iOS"]
