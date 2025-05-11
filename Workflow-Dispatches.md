@@ -18,9 +18,9 @@ This page explains how to manually trigger Unity CI/CD workflows using:
 
 1. Go to the **Actions** tab
 2. Choose the workflow (e.g., `ci-cd-dispatcher.yml` or `ci-cd-redeployer.yml`)
-3. Click **Run workflow**
+3. Click the grey button: **Run workflow**
 4. Fill in the inputs
-5. Click **Run**
+5. Click the green button: **Run workflow**
 
 ## 🧪 Example CLI
 
