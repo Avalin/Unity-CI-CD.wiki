@@ -101,6 +101,6 @@ Defines all supported **deployment destinations**, required OS runners, and arti
 
 ## 📌 Tips
 
-* These configs can be overridden at runtime using workflow inputs or repo variables.
+* The `defaults.json` config can be overridden at runtime using workflow inputs or repo variables.
 * New targets or platforms can be added by editing the relevant config.
 * CI will skip incompatible targets based on `minimumBuildType`, `os`, or other criteria.
