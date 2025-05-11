@@ -60,7 +60,9 @@ For fallback defaults, you can create these files in `.github/config`:
 - `target-platforms.json` → Lists supported Unity build platforms.
 
 > 💡 **Note:** Repository variables override config files, and manual workflow inputs override both.
-> [The .config files can be seen here](https://github.com/Avalin/Unity-CI-Templates/tree/main/.github/config)
+
+The architecture of the .config files can be found [here](https://github.com/Avalin/Unity-CI-Templates/tree/main/.github/config)
+
 ---
 
 ### 🏆 Parameter Resolution Priority
