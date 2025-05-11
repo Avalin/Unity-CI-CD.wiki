@@ -29,7 +29,6 @@ Contains core metadata for the build:
 - `buildType`
 - `buildVersion`
 - `skipTests`, `testsOnly`
-- Timeout & retention values
 
 ### `artifactConfig`
 Controls how artifacts are handled:
@@ -43,7 +42,7 @@ Includes test/environment-specific info:
 - `quietMode`
 - `useGitLfs`
 
-These values are unpacked into standard workflow `outputs` using a `jq` script block in the `ci-cd-pipeline.yml` file.
+Values are a subject of change in shape and format, so it is strongly suggested to stick with using the `ci-cd-dispatcher.yml` unless you want to do custom logic. These values are unpacked into standard workflow `outputs` using a `jq` script block in the `ci-cd-pipeline.yml` file.
 
 ---
 
