@@ -59,9 +59,8 @@ For fallback defaults, you can create these files in `.github/config`:
 - `deploy-targets.json` → Maps deploy targets to required OS.
 - `target-platforms.json` → Lists supported Unity build platforms.
 
-> 💡 **Note:** Repository variables override config files,  
-> and manual workflow inputs override both.
-
+> 💡 **Note:** Repository variables override config files, and manual workflow inputs override both.
+> [The .config files can be seen here](https://github.com/Avalin/Unity-CI-Templates/tree/main/.github/config)
 ---
 
 ### 🏆 Parameter Resolution Priority
