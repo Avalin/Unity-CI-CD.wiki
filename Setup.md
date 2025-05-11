@@ -72,8 +72,8 @@ When the pipeline resolves parameters (like `unityVersion`, `buildType`, `deploy
 | Priority Rank | Source                   | Description                                                              |
 |---------------|--------------------------|--------------------------------------------------------------------------|
 | 🥇 1          | Workflow Dispatch Inputs | Passed when manually running workflows via the GitHub UI or `gh workflow run` |
-| 🥈 2          | Repository Variables     | Set under `Settings → Variables → Actions` in your GitHub repository      |
-| 🥉 3          | Config Files             | Fallback defaults stored in `.github/config/*.json` (e.g., `defaults.json`) |
+| 🥈 2          | [Repository Variables](https://github.com/Avalin/Unity-CI-Templates/wiki/Repository-Variables)     | Set under `Settings → Variables → Actions` in your GitHub repository      |
+| 🥉 3          | [Config Files](https://github.com/Avalin/Unity-CI-Templates/wiki/Config-Files-Overview)             | Fallback defaults stored in `.github/config/*.json` (e.g., `defaults.json`) |
 
 For example:
 - If you set `inputs.unityVersion` in a manual run, it **overrides** both the `UNITY_VERSION` repo variable and the defaults in the config file.
