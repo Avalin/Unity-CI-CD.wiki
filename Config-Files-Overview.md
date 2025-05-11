@@ -1,6 +1,6 @@
 # 🛠 Configuration Files Overview
 
-The Unity CI/CD pipeline reads four primary configuration files from `.github/config/` to dynamically control build behavior, targets, and deployment strategies.
+The Unity CI/CD pipeline reads four primary configuration files from `.github/config/` to dynamically control build behavior, targets, and deployment strategies. See the ones defined in this project [here](https://github.com/Avalin/Unity-CI-Templates/tree/main/.github/config).
 
 ---
 
