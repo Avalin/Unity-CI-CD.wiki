@@ -17,7 +17,7 @@ This page explains how to manually trigger Unity CI/CD workflows using:
 ## 💻 Using GitHub UI
 
 1. Go to the **Actions** tab
-2. Choose the workflow (e.g., `Build`)
+2. Choose the workflow (e.g., `ci-cd-dispatcher.yml` or `ci-cd-redeployer.yml`)
 3. Click **Run workflow**
 4. Fill in the inputs
 5. Click **Run**
