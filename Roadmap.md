@@ -36,7 +36,6 @@ Want to suggest something or help contribute? Please open a [Discussion](https:/
 - Template wizard or setup generator
 - GitHub App integration (instead of pure Actions)
 - Visual status dashboard (per-project deploy + release status)
-- Advanced caching strategies to reduce build times
 
 ---
 
