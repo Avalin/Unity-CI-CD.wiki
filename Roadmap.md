@@ -20,7 +20,7 @@ Want to suggest something or help contribute? Please open a [Discussion](https:/
 
 | Feature                                    | Status      | Notes                                              |
 |--------------------------------------------|-------------|----------------------------------------------------|
-| Migrate YAML workflows to reusable actions | In progress | Gradually replace inline YAML with composite actions for better modularity and DRY code |
+| Migrate YAML workflows to reusable actions | Ongoing     | Gradually replace inline YAML with composite actions for better modularity and DRY code |
 | Support self-hosted runners                | Planned     | Allow workflows to run on user-provided runners    |
 | Force combined artifact mode               | Planned     | Add option to enforce combined artifacts even if not strictly required |
 | Quiet Mode implementation                  | Planned     | Suppress verbose logs in entire CI/CD runs        |
