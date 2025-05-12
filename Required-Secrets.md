@@ -98,7 +98,7 @@ In order to modify the project to create releases, the CICD_PAT will also be nec
 1️⃣ **Go to GitHub → Your Profile → Settings → Developer Settings → Personal Access Tokens → Tokens (classic)** <br/>
 👉 **Direct Link:** [https://github.com/settings/tokens](https://github.com/settings/tokens) <br/>
 2️⃣ **Click “Generate new token (classic)”** <br/>
-3️⃣ **Name your token** something clear, e.g., `cicd-pat` <br/>
+3️⃣ **Name your token** something clear, e.g., `CICD_PAT` <br/>
 4️⃣ **Set Expiration** → Choose a reasonable expiration (recommend renewing regularly) <br/>
 5️⃣ **Select Scopes (Permissions):** <br/>
 - ✅ `repo` → Full control of private repositories (needed for workflows touching code, releases, or artifacts) <br/>
