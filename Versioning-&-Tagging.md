@@ -3,6 +3,19 @@
 This guide explains how the CI/CD pipelines handle **versioning**, **Git tagging**,  
 and **release existence checks** for preview, release candidate, and release builds.
 
+## 📐 Semantic Versioning
+
+This pipeline follows [Semantic Versioning (SemVer)](https://semver.org/) with the format:
+```v<MAJOR>.<MINOR>.<PATCH>[-rc.<N>]```
+
+- `MAJOR`: Incompatible API or project changes  
+- `MINOR`: Backwards-compatible functionality additions  
+- `PATCH`: Backwards-compatible bug fixes  
+- `-rc.N`: A pre-release **release candidate** version (e.g., `v1.2.3-rc.1`)
+
+Release candidates use a `-rc.N` suffix and are automatically incremented unless explicitly specified.  
+Final releases must match the format `vX.Y.Z` exactly and be tagged accordingly.
+
 ---
 
 ## 🔖 Version Resolver Overview
