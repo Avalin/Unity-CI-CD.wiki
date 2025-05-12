@@ -18,16 +18,16 @@ Want to suggest something or help contribute? Please open a [Discussion](https:/
 
 ### 🛠 In Progress / Planned
 
-| Feature                                    | Status    | Notes                                              |
-|--------------------------------------------|-----------|----------------------------------------------------|
-| Support self-hosted runners                | Planned   | Allow workflows to run on user-provided runners    |
-| Force combined artifact mode               | Planned   | Add option to enforce combined artifacts even if not strictly required |
-| Quiet Mode implementation                  | Planned   | Suppress verbose logs in CI/CD runs               |
-| Add Microsoft Teams notifications          | Planned   | Extend notify step to support Teams               |
-| Support more build target platforms        | Planned   | Example: UWP, Oculus, Microsoft HoloLens          |
-| Support more deploy target platforms       | Planned   | Example: AppCenter, Google Play, TestFlight       |
-| Verify Build Profiles                      | Planned   | Ensure the selected Unity Build Profiles are properly applied during CI builds |
-| Migrate YAML workflows to reusable actions | Planned | Gradually replace inline YAML with composite actions for better modularity and DRY code |
+| Feature                                    | Status      | Notes                                              |
+|--------------------------------------------|-------------|----------------------------------------------------|
+| Migrate YAML workflows to reusable actions | In progress | Gradually replace inline YAML with composite actions for better modularity and DRY code |
+| Support self-hosted runners                | Planned     | Allow workflows to run on user-provided runners    |
+| Force combined artifact mode               | Planned     | Add option to enforce combined artifacts even if not strictly required |
+| Quiet Mode implementation                  | Planned     | Suppress verbose logs in entire CI/CD runs        |
+| Add Microsoft Teams notifications          | Planned     | Extend notify step to support Teams               |
+| Support more build target platforms        | Planned     | Example: UWP, Oculus, Microsoft HoloLens          |
+| Support more deploy target platforms       | Planned     | Example: AppCenter, Google Play, TestFlight       |
+| Verify Build Profiles                      | Planned     | Ensure the selected Unity Build Profiles are properly applied during CI builds |
 
 ---
 
