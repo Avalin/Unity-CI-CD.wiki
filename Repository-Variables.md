@@ -20,6 +20,8 @@ They can be found under:
 | `UNITY_TESTS_PLAYMODE_PATH` | ❌         | Path to PlayMode tests (default is `Assets/Tests/PlayMode`)              |
 | `UNITY_VERSION`             | ✅         | Unity version (e.g. `auto` or `2022.3.13f1`)                             |
 | `USE_GIT_LFS`               | ❌         | Use Git LFS (`true`/`false`)                                             |
+| `MAIN_RUNNER`               | ❌         | Runner used for all jobs that don’t require macOS.                       |
+| `MACOS_RUNNER`              | ❌         | Runner used for all jobs that specifically require macOS                 |
 
 #### Repository JSON Variable Examples
 
