@@ -3,6 +3,7 @@
 - [🏠 Home](Home)
 - [🚀 Quickstart Guide](Quickstart)
 - [🛠 Setup & Configuration](Setup)
+- [🖥️ Runners & OS Resolution](Runners-&-OS-Resolution)
 - [🔗 Supported Platforms](Supported-Platforms)
 - [🎯 Roadmap](Roadmap)
 - [❓ FAQ](FAQ)
