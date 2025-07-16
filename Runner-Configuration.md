@@ -1,68 +1,72 @@
-# 🖥️ Runners & OS Resolution
+# 🖥️ Runner & OS Selection Guide
 
-This page explains how the Unity CI pipeline selects which GitHub Actions runner to use for each job, including support for GitHub-hosted runners, self-hosted runners, and dynamic OS selection based on your project needs.
+This guide explains how the Unity CI pipeline determines which GitHub Actions runner to use for each job. It supports both GitHub-hosted and self-hosted runners with dynamic OS resolution.
 
 ---
 
 ## 🧠 Runner Resolution Logic
 
-The system uses two primary runner variables:
+The pipeline uses two main runner variables:
 
-- `main_runner` → used for general jobs like testing, WebGL/Windows/Linux builds, etc.
-- `macos_runner` → used when a job **requires macOS**, such as building for iOS or deploying to TestFlight
+- `main_runner` — used for general jobs like testing, WebGL, Windows, and Linux builds.
+- `macos_runner` — used when a job **requires macOS**, such as iOS builds or TestFlight deployments.
 
-### 🔄 Priority Order (per runner)
+### 🔄 Resolution Priority (per runner)
 
-1. **GitHub Repository Variable**:
-   If `main_runner` or `macos_runner` is defined in your repository variables (`Settings → Actions → Variables`), it takes priority.
-2. **GitHub-hosted runners**:
-   If the variable matches a GitHub-hosted runner name (`ubuntu-latest`, `macos-latest`, etc.), it will use that.
-3. **Self-hosted runner fallback**:
-   If the variable does **not** match a known GitHub-hosted runner, the workflow will try to find a **self-hosted** runner with a matching label.
-4. **Fail if not found**:
-   If no GitHub-hosted or matching self-hosted runner is available, the job will **fail**.
+1. **Repository Variable**  
+   If `main_runner` or `macos_runner` is defined in your repository under  
+   `Settings → Actions → Variables`, that value takes priority.
+
+2. **GitHub-hosted Runner Match**  
+   If the value matches a GitHub-hosted runner name (e.g., `ubuntu-latest`, `macos-latest`), it will use that.
+
+3. **Self-hosted Runner Fallback**  
+   If not a GitHub-hosted runner, the workflow looks for a self-hosted runner with a matching label.
+
+4. **Fail if Not Found**  
+   If no matching runner is found, the job will **fail**.
 
 ---
 
-## ⚙️ Default Behavior (if no vars are set)
+## ⚙️ Default Behavior (If No Variables Are Set)
 
-If no `main_runner` or `macos_runner` is configured:
-- The workflow will default to:
-  - `main_runner = ubuntu-latest`
-  - `macos_runner = macos-latest`
+If neither `main_runner` nor `macos_runner` is configured, these defaults apply:
 
-This ensures compatibility with GitHub-hosted runners out of the box.
+    main_runner = ubuntu-latest
+    macos_runner = macos-latest
+
+This ensures GitHub-hosted compatibility by default.
 
 ---
 
 ## 🏷️ Example Configurations
 
-### Use GitHub-hosted runners (default)
-```text
-main_runner = ubuntu-latest
-macos_runner = macos-latest
-```
+### ✅ Use GitHub-hosted Runners (Recommended Default)
 
-### Use self-hosted runners
-```text
-main_runner = unity-selfhosted
-macos_runner = macos-unity-runner
-```
+    main_runner = ubuntu-latest
+    macos_runner = macos-latest
 
-🔧 Make sure self-hosted runners are properly registered with these exact labels. If the runner can’t be found, the job will fail.
+### 🛠️ Use Self-hosted Runners
 
-## Where Runner Values Are Used
+    main_runner = unity-selfhosted
+    macos_runner = macos-unity-runner
 
-These runner values are passed as inputs to reusable workflows such as:
+> **Note:** Ensure your self-hosted runners are registered with these exact labels.  
+> If not found, the workflow will fail.
 
-run-tests.yml
-build-project.yml
-summarize-build.yml
-deploy.yml
-Inside those workflows, the runner is used like this:
+---
 
-```yaml
-runs-on: ${{ inputs.runnerMain }}
-```
+## 📦 Where Runner Values Are Used
 
-This allows full flexibility between GitHub-hosted and self-hosted runners.
+These runner values are passed into reusable workflows, including:
+
+- `run-tests.yml`
+- `build-project.yml`
+- `summarize-build.yml`
+- `deploy.yml`
+
+Inside those workflows, the runner input is used like this:
+
+    runs-on: ${{ inputs.runnerMain }}
+
+This setup enables full flexibility between GitHub-hosted and self-hosted runners.
