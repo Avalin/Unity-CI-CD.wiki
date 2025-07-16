@@ -13,17 +13,20 @@ The pipeline uses two main runner variables:
 
 ### 🔄 Resolution Priority (per runner)
 
-1. **Repository Variable**  
+1. **Not Set (Fallback to Default)**  
+   If no runners are defined, the workflow uses GitHub-hosted defaults.
+
+2. **Repository Variable**  
    If `main_runner` or `macos_runner` is defined in your repository under  
    `Settings → Actions → Variables`, that value takes priority.
 
-2. **GitHub-hosted Runner Match**  
+3. **GitHub-hosted Runner Match**  
    If the value matches a GitHub-hosted runner name (e.g., `ubuntu-latest`, `macos-latest`), it will use that.
 
-3. **Self-hosted Runner Fallback**  
+4. **Self-hosted Runner Fallback**  
    If not a GitHub-hosted runner, the workflow looks for a self-hosted runner with a matching label.
 
-4. **Fail if Not Found**  
+5. **Fail if Not Found**  
    If no matching runner is found, the job will **fail**.
 
 ---
