@@ -6,7 +6,7 @@ They can be found under:
 
 | Variable Name               | Recommended | Description                                                              |
 |-----------------------------|-------------|--------------------------------------------------------------------------|
-| `MAIN_RUNNER`               | ❌         | Runner used for all jobs that don’t require macOS.                       |
+| `MAIN_RUNNER`               | ❌         | Runner used for all jobs that don’t require macOS                       |
 | `MACOS_RUNNER`              | ❌         | Runner used for all jobs that specifically require macOS                 |
 | `DEPLOY_TARGETS`            | ✅         | Deployment targets (JSON array, example below)                           |
 | `BUILD_TARGETS`             | ❌         | Target build platforms (JSON array, example below)                       |
