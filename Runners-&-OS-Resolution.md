@@ -2,6 +2,12 @@
 
 This guide explains how the Unity CI pipeline determines which GitHub Actions runner to use for each job. It supports both GitHub-hosted and self-hosted runners with dynamic OS resolution.
 
+
+> ⚠️ **Note:**  
+> As of now, `main_runner` should be set to an **Ubuntu-based runner** (`ubuntu-latest` or a compatible self-hosted Linux label).  
+> The [`game-ci/unity-builder@v4`](https://github.com/game-ci/unity-builder) action uses **Docker** and only supports **Linux hosts**.  
+> Using `windows-*` or `macos-*` as `main_runner` will cause **Docker-based builds** (e.g. WebGL, Android) to **fail**.
+
 ---
 
 ## 🧠 Runner Resolution Logic
