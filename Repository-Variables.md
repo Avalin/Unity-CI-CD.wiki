@@ -6,6 +6,8 @@ They can be found under:
 
 | Variable Name               | Recommended | Description                                                              |
 |-----------------------------|-------------|--------------------------------------------------------------------------|
+| `MAIN_RUNNER`               | ❌         | Runner used for all jobs that don’t require macOS.                       |
+| `MACOS_RUNNER`              | ❌         | Runner used for all jobs that specifically require macOS                 |
 | `DEPLOY_TARGETS`            | ✅         | Deployment targets (JSON array, example below)                           |
 | `BUILD_TARGETS`             | ❌         | Target build platforms (JSON array, example below)                       |
 | `PROJECT_NAME`              | ✅         | Name of the Unity project                                                |
@@ -20,8 +22,6 @@ They can be found under:
 | `UNITY_TESTS_PLAYMODE_PATH` | ❌         | Path to PlayMode tests (default is `Assets/Tests/PlayMode`)              |
 | `UNITY_VERSION`             | ✅         | Unity version (e.g. `auto` or `2022.3.13f1`)                             |
 | `USE_GIT_LFS`               | ❌         | Use Git LFS (`true`/`false`)                                             |
-| `MAIN_RUNNER`               | ❌         | Runner used for all jobs that don’t require macOS.                       |
-| `MACOS_RUNNER`              | ❌         | Runner used for all jobs that specifically require macOS                 |
 
 #### Repository JSON Variable Examples
 
