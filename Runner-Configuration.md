@@ -42,3 +42,27 @@ This ensures compatibility with GitHub-hosted runners out of the box.
 main_runner = ubuntu-latest
 macos_runner = macos-latest
 ```
+
+### Use self-hosted runners
+```text
+main_runner = unity-selfhosted
+macos_runner = macos-unity-runner
+```
+
+🔧 Make sure self-hosted runners are properly registered with these exact labels. If the runner can’t be found, the job will fail.
+
+## Where Runner Values Are Used
+
+These runner values are passed as inputs to reusable workflows such as:
+
+run-tests.yml
+build-project.yml
+summarize-build.yml
+deploy.yml
+Inside those workflows, the runner is used like this:
+
+```yaml
+runs-on: ${{ inputs.runnerMain }}
+```
+
+This allows full flexibility between GitHub-hosted and self-hosted runners.
