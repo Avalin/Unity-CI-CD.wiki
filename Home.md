@@ -31,6 +31,7 @@ is also easy to adapt for advanced setups.
 |----------------------------|--------------------------------------------------------------------------|
 | [Quickstart Guide](Quickstart)          | Step-by-step guide to set up the pipeline in your repo                   |
 | [Setup & Configuration](Setup)         | Details on required secrets, repository variables, and config files      |
+| [Runners & OS Resolution](Runners-&-OS-Resolution) | How the pipeline selects the correct OS and runner label per job         |
 | [Deployment Guide](Deployment)         | How to deploy to supported platforms like GitHub Pages, itch.io, S3, etc. |
 | [Versioning & Tagging](Versioning-&-Tagging) | Explains automated versioning, semver tagging, and release candidate flows |
 | [Supported Platforms](Supported-Platforms) | Overview of all supported build and deploy platforms                     |
