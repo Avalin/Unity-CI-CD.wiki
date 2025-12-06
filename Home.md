@@ -1,4 +1,4 @@
-# 🏠 Welcome to the Unity-CI-Templates Wiki!
+# 🏠 Welcome to the Unity-CI-CD Wiki!
 
 This wiki provides documentation for using and configuring the **Unity CI/CD Templates**. <br/>
 A modular, production-ready GitHub Actions pipeline for Unity projects.
