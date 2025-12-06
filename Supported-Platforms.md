@@ -1,6 +1,6 @@
 # 🔗 Supported Platforms
 
-This page lists the currently supported build and deploy targets in the **Unity-CI-Templates** pipeline.
+This page lists the currently supported build and deploy targets in the **Unity-CI-CD** pipeline.
 
 ---
 
@@ -32,7 +32,7 @@ This page lists the currently supported build and deploy targets in the **Unity-
 
 
 > 📖 **See detailed setup for each deploy target:**  
-> [Deployment Guide](https://github.com/Avalin/Unity-CI-Templates/wiki/Deployment)
+> [Deployment Guide](https://github.com/Avalin/Unity-CI-CD/wiki/Deployment)
 
 ---
 
