@@ -1,7 +1,7 @@
-# 🚀 Unity-CI-Templates Roadmap
+# 🚀 Unity-CI-CD Roadmap
 
-This document tracks the major features and improvements we aim to deliver for the Unity-CI-Templates project.  
-Want to suggest something or help contribute? Please open a [Discussion](https://github.com/avalin/unity-ci-templates/discussions) or an [Issue](https://github.com/avalin/unity-ci-templates/issues).
+This document tracks the major features and improvements we aim to deliver for the Unity-CI-CD project.  
+Want to suggest something or help contribute? Please open a [Discussion](https://github.com/avalin/unity-ci-CD/discussions) or an [Issue](https://github.com/avalin/unity-ci-cd/issues).
 
 ---
 
