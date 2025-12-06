@@ -73,12 +73,12 @@ We welcome PRs to improve or extend platform support!
 - Microsoft Teams integration
 - Email notifications (optional)
 
-Check the [Roadmap](https://github.com/Avalin/Unity-CI-Templates/wiki/Roadmap) or open a [Discussion](https://github.com/Avalin/Unity-CI-Templates/discussions) if you want to contribute!
+Check the [Roadmap](https://github.com/Avalin/Unity-CI-CD/wiki/Roadmap) or open a [Discussion](https://github.com/Avalin/Unity-CI-CD/discussions) if you want to contribute!
 
 ---
 
 ## 🔗 Related Pages
 
-- [Deployment Setup](https://github.com/Avalin/Unity-CI-Templates/wiki/Deployment)
-- [Setup & Configuration](https://github.com/Avalin/Unity-CI-Templates/wiki/Setup)
-- [Roadmap](https://github.com/Avalin/Unity-CI-Templates/wiki/Roadmap)
+- [Deployment Setup](https://github.com/Avalin/Unity-CI-CD/wiki/Deployment)
+- [Setup & Configuration](https://github.com/Avalin/Unity-CI-CD/wiki/Setup)
+- [Roadmap](https://github.com/Avalin/Unity-CI-CD/wiki/Roadmap)
