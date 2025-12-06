@@ -52,7 +52,7 @@ This ensures GitHub-hosted compatibility by default.
 
 The list of supported runner OS mappings is maintained in the repository:
 
-➡️ [`.github/actions/resolve-runners/runners.json`](https://github.com/Avalin/Unity-CI-Templates/blob/main/.github/actions/resolve-runners/runners.json)
+➡️ [`.github/actions/resolve-runners/runners.json`](https://github.com/Avalin/Unity-CI-CD/blob/main/.github/actions/resolve-runners/runners.json)
 
 This file defines which GitHub Actions runner should be used for each OS type and is used internally by the `resolve-runners` action to dynamically select appropriate run
 
