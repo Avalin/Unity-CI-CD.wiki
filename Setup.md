@@ -1,6 +1,6 @@
 # 🛠 Setup & Configuration
 
-This page explains how to set up your **Unity-CI-Templates** environment, configure required secrets, and control pipeline variables.
+This page explains how to set up your **Unity-CI-CD** environment, configure required secrets, and control pipeline variables.
 
 ---
 
@@ -17,7 +17,7 @@ You **must** add these under your repository:
 | `CICD_PAT`          | GitHub Personal Access Token for workflow dispatch |
 
 > 📖 **See detailed setup for each secret:**  
-> [Required Secrets](https://github.com/Avalin/Unity-CI-Templates/wiki/Required-Secrets)
+> [Required Secrets](https://github.com/Avalin/Unity-CI-CD/wiki/Required-Secrets)
 
 ---
 
@@ -61,7 +61,7 @@ For fallback defaults, you can create these files in `.github/config`:
 
 > 💡 **Note:** Repository variables override config files, and manual workflow inputs override both.
 
-The architecture of the .config files can be found [here](https://github.com/Avalin/Unity-CI-Templates/tree/main/.github/config)
+The architecture of the .config files can be found [here](https://github.com/Avalin/Unity-CI-CD/tree/main/.github/config)
 
 ---
 
@@ -71,9 +71,9 @@ When the pipeline resolves parameters (like `unityVersion`, `buildType`, `deploy
 
 | Priority Rank | Source                   | Description                                                              |
 |---------------|--------------------------|--------------------------------------------------------------------------|
-| 🥇 1          | [Workflow Dispatch Inputs](https://github.com/Avalin/Unity-CI-Templates/wiki/Workflow-Dispatches) | Passed when manually running workflows via the GitHub UI or `gh workflow run` |
-| 🥈 2          | [Repository Variables](https://github.com/Avalin/Unity-CI-Templates/wiki/Repository-Variables)     | Set under `Settings → Variables → Actions` in your GitHub repository      |
-| 🥉 3          | [Config Files](https://github.com/Avalin/Unity-CI-Templates/wiki/Config-Files-Overview)             | Fallback defaults stored in `.github/config/*.json` (e.g., `defaults.json`) |
+| 🥇 1          | [Workflow Dispatch Inputs](https://github.com/Avalin/Unity-CI-CD/wiki/Workflow-Dispatches) | Passed when manually running workflows via the GitHub UI or `gh workflow run` |
+| 🥈 2          | [Repository Variables](https://github.com/Avalin/Unity-CI-CD/wiki/Repository-Variables)     | Set under `Settings → Variables → Actions` in your GitHub repository      |
+| 🥉 3          | [Config Files](https://github.com/Avalin/Unity-CI-CD/wiki/Config-Files-Overview)             | Fallback defaults stored in `.github/config/*.json` (e.g., `defaults.json`) |
 
 For example:
 - If you set `inputs.unityVersion` in a manual run, it **overrides** both the `UNITY_VERSION` repo variable and the defaults in the config file.
