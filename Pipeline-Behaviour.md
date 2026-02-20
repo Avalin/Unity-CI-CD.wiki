@@ -1,0 +1,20 @@
+
+### 🧹 Build Environment Optimization
+The pipeline can prepare GitHub runners before Unity builds to ensure sufficient disk space and improve build reliability.
+This is currently only adjustable within the config file.
+
+Example:
+```json
+"build": {
+  "checkFreeDiskSpace": "auto",
+  "checkFreeDiskSpaceAutoTargets": ["Android"]
+}
+```
+
+| Value         | Behaviour|
+|---------------------|---------------------------------------------------------------|
+| `always`     | The build step will always check for free disk space before building |
+| `auto`       | The build step will only check for free disk space on targets listed in _checkFreeDiskSpaceAutoTargets_ |
+| `never`      | The build step will never check for free disk space before building  |
+
+Per default, checkFreeDiskSpace is set to _always_.
