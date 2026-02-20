@@ -7,7 +7,7 @@ Example:
 ```json
 "build": {
   "checkFreeDiskSpace": "custom",
-  "checkFreeDiskSpaceAutoTargets": ["Android"]
+  "checkFreeDiskSpaceCustomTargets": ["Android"]
 }
 ```
 
