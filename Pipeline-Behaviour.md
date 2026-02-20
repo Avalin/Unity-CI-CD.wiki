@@ -1,7 +1,7 @@
 
 ### 🧹 Build Environment Optimization
 The pipeline can prepare GitHub runners before Unity builds to ensure sufficient disk space and improve build reliability.
-This is currently only adjustable within the config file.
+This is currently only adjustable within the config file found in `.github/config/defaults.json`.
 
 Example:
 ```json
