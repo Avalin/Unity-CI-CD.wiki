@@ -11,8 +11,8 @@
 ### 🤩 Modular Reusable Templates
 
 ##### Each stage is its own reusable `workflow_call`:
-| File | Purpose |
-|------|---------|
+| File | Purpose | State |
+|------|---------|---------|
 | `step-0-analyze.yml`          | Runs static analysis using `dotnet format` |
 | `step-1-test.yml`             | Detects and runs Unity tests |
 | `step-2-build.yml`            | Builds for up to multiple targets |
