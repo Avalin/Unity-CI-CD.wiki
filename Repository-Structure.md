@@ -11,14 +11,14 @@
 ### 🤩 Modular Reusable Templates
 
 ##### Each stage is its own reusable `workflow_call`:
-| File | Purpose | State |
+| File | Purpose | Usage |
 |------|---------|---------|
-| `step-0-analyze.yml`          | Runs static analysis using `dotnet format` |
-| `step-1-test.yml`             | Detects and runs Unity tests |
-| `step-2-build.yml`            | Builds for up to multiple targets |
-| `step-3-release.yml`          | Publishes GitHub releases |
-| `step-4-deploy.yml`           | Deploys to platforms like itch.io, S3, Steam, etc. |
-| `step-5-notify.yml`           | Sends Discord, Slack, and Teams notifications |
-| `unity-tests-detection.yml`   | Detects if EditMode / PlayMode tests exist |
-| `unity-tests-runner.yml`      | Runs Unity tests for specified mode |
-| `unity-license-uploader.yml`  | Uploads Unity `.ulf` license |
+| `step-0-analyze.yml`          | Runs static analysis using `dotnet format` | Requires manual setup / Optional |
+| `step-1-test.yml`             | Detects and runs Unity tests | Default |
+| `step-2-build.yml`            | Builds for up to multiple targets | Default |
+| `step-3-release.yml`          | Publishes GitHub releases | Default |
+| `step-4-deploy.yml`           | Deploys to platforms like itch.io, S3, Steam, etc. | Default |
+| `step-5-notify.yml`           | Sends Discord, Slack, and Teams notifications | Default |
+| `unity-tests-detection.yml`   | Detects if EditMode / PlayMode tests exist | Default |
+| `unity-tests-runner.yml`      | Runs Unity tests for specified mode | Default |
+| `unity-license-uploader.yml`  | Uploads Unity `.ulf` license | Default |
