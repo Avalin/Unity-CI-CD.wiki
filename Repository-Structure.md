@@ -13,7 +13,7 @@
 ##### Each stage is its own reusable `workflow_call`:
 | File | Purpose | Usage |
 |------|---------|---------|
-| `step-0-analyze.yml`          | Runs static analysis using `dotnet format` | Requires manual setup / Optional |
+| `step-0-analyze.yml`          | Runs static analysis using `dotnet format` | Optional - Requires manual setup |
 | `step-1-test.yml`             | Detects and runs Unity tests | Default |
 | `step-2-build.yml`            | Builds for up to multiple targets | Default |
 | `step-3-release.yml`          | Publishes GitHub releases | Default |
