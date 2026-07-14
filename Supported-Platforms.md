@@ -22,7 +22,7 @@ This page lists the currently supported build and deploy targets in the **Unity-
 | Deploy Target     | Status        | Notes                                  |
 |-------------------|---------------|----------------------------------------|
 | GitHub Pages      | ✅ Supported  | For WebGL builds, deploys to `gh-pages` |
-| itch.io           | ⚠ Experimental | Uses Butler CLI for uploads            |
+| itch.io           | ✅ Supported | Uses Butler CLI for uploads            |
 | Firebase Hosting  | ⚠ Experimental | Requires Firebase token and project setup |
 | AWS S3           | ⚠ Experimental | Requires AWS credentials + bucket      |
 | Steam (SteamCMD)  | ⚠ Experimental | Needs Steam credentials + app setup    |
